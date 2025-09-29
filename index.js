@@ -37,6 +37,7 @@ const corsOptions = {
 
     const allowedOrigins = [
       'http://localhost:3000',    // Local development
+      'http://localhost:3002',
       'http://localhost:3001',    // Alternative local port
       'http://127.0.0.1:3000',   // Alternative localhost
       'http://127.0.0.1:3001',   // Alternative localhost

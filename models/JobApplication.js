@@ -78,7 +78,6 @@ jobApplicationSchema.pre('save', function(next) {
 });
 
 // Indexes
-jobApplicationSchema.index({ referenceId: 1 }, { unique: true });
 jobApplicationSchema.index({ jobId: 1, createdAt: -1 });
 jobApplicationSchema.index({ 'applicant.email': 1 });
 jobApplicationSchema.index({ status: 1, createdAt: -1 });

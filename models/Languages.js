@@ -38,7 +38,6 @@ const languageSchema = new mongoose.Schema({
 });
 
 // Indexes
-languageSchema.index({ slug: 1 }, { unique: true });
 languageSchema.index({ visible: 1 });
 languageSchema.index({ createdAt: -1 });
 

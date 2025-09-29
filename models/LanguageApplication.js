@@ -77,7 +77,6 @@ languageApplicationSchema.pre('save', function(next) {
 });
 
 // Indexes
-languageApplicationSchema.index({ referenceId: 1 }, { unique: true });
 languageApplicationSchema.index({ languageId: 1, createdAt: -1 });
 languageApplicationSchema.index({ levelId: 1, createdAt: -1 });
 languageApplicationSchema.index({ sessionId: 1, createdAt: -1 });

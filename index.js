@@ -30,10 +30,50 @@ initSocket(server);
 
 
 // Middleware
-app.use(cors());
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-app.use(logger);
+const corsOptions = {
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+
+    const allowedOrigins = [
+      'http://localhost:3000',    // Local development
+      'http://localhost:3001',    // Alternative local port
+      'http://127.0.0.1:3000',   // Alternative localhost
+      'http://127.0.0.1:3001',   // Alternative localhost
+      'https://localhost:3000',  // HTTPS localhost
+      'https://localhost:3001',  // HTTPS localhost
+      'https://herder-frontend.vercel.app', // Production frontend
+      'https://herder-frontend-git-main-koussay183.vercel.app', // Vercel preview deployments
+      'https://herder-frontend-koussay183.vercel.app', // Alternative Vercel domain
+      'https://herder-frontend-git-develop-koussay183.vercel.app', // Development branch
+      process.env.FRONTEND_URL,   // Environment variable for custom frontend URL
+    ].filter(Boolean); // Remove undefined values
+
+    if (allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      console.log('CORS blocked origin:', origin);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: [
+    'Origin',
+    'X-Requested-With',
+    'Content-Type',
+    'Accept',
+    'Authorization',
+    'Cache-Control',
+    'X-Access-Token'
+  ],
+  exposedHeaders: ['X-Total-Count', 'X-Page-Count']
+};
+
+app.use(cors(corsOptions));
+
+// Handle preflight requests
+app.options('*', cors(corsOptions));
 
 // Configure Cloudinary
 cloudinaryConfig();

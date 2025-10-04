@@ -8,6 +8,7 @@ const {
   getLanguageApplicationStatus,
   // Admin routes
   getLanguagesAdmin,
+  getLanguageAdmin,
   createLanguage,
   updateLanguage,
   deleteLanguage,
@@ -60,6 +61,9 @@ router.get('/:id', getLanguage);
    ======================== */
 // GET /api/languages/admin/all - Get all languages (admin)
 router.get('/admin/all', getLanguagesAdmin);
+
+// GET /api/languages/admin/:id - Get single language by ID (admin)
+router.get('/admin/:id', getLanguageAdmin);
 
 // POST /api/languages/admin/create - Create new language (admin)
 router.post('/admin/create', createLanguage);

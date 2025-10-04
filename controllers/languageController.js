@@ -267,6 +267,31 @@ const getLanguagesAdmin = async (req, res) => {
   }
 };
 
+// Get single language by ID (admin - no visibility filter)
+const getLanguageAdmin = async (req, res) => {
+  try {
+    const language = await Language.findById(req.params.id);
+
+    if (!language) {
+      return res.status(404).json({
+        success: false,
+        message: 'Language not found'
+      });
+    }
+
+    res.json({
+      success: true,
+      data: language
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Server Error',
+      error: error.message
+    });
+  }
+};
+
 // Create language (admin)
 const createLanguage = async (req, res) => {
   try {
@@ -557,6 +582,7 @@ module.exports = {
   getLanguageApplicationStatus,
   // Admin routes
   getLanguagesAdmin,
+  getLanguageAdmin,
   createLanguage,
   updateLanguage,
   deleteLanguage,

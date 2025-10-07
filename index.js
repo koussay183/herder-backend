@@ -36,6 +36,7 @@ const corsOptions = {
     if (!origin) return callback(null, true);
 
     const allowedOrigins = [
+      'https://www.yaher-workandlanguage.com','https://yaher-workandlanguage.com',
       'http://localhost:3000',    // Local development
       'http://localhost:3002',
       'http://localhost:3001',    // Alternative local port

@@ -16,7 +16,7 @@ const sendContactMessageEmail = async (contactData) => {
 
     const mailOptions = {
       from: 'koussaybnit@gmail.com',
-      to: 'koussay.jebali.contact@gmail.com', // Send to yourself
+      to: process.env.EMAIL_TO, // Send to yourself
       subject: `New Contact Message from ${name} - Herder | Yassmine For Working Abored`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8f9fa;">
@@ -72,7 +72,7 @@ const sendJobApplicationEmail = async (applicationData) => {
 
     const mailOptions = {
       from: 'koussaybnit@gmail.com',
-      to: 'koussay.jebali.contact@gmail.com', // Send to yourself
+      to: process.env.EMAIL_TO, // Send to yourself
       subject: `New Job Application from ${applicant.name} - Herder | Yassmine For Working Abored`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8f9fa;">
@@ -140,7 +140,7 @@ const sendSessionReservationEmail = async (reservationData) => {
 
     const mailOptions = {
       from: 'koussaybnit@gmail.com',
-      to: 'koussay.jebali.contact@gmail.com', // Send to yourself
+      to: process.env.EMAIL_TO, // Send to yourself
       subject: `New Session Reservation from ${applicant.name} - Herder | Yassmine For Working Abored`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8f9fa;">

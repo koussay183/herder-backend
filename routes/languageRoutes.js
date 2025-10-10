@@ -59,23 +59,22 @@ router.get('/:id', getLanguage);
    ADMIN ROUTES
    All admin routes start with /admin so they won't conflict
    ======================== */
+// Static admin routes first (no parameters)
 // GET /api/languages/admin/all - Get all languages (admin)
 router.get('/admin/all', getLanguagesAdmin);
 
-// GET /api/languages/admin/:id - Get single language by ID (admin)
-router.get('/admin/:id', getLanguageAdmin);
+// GET /api/languages/admin/applications - Get all applications (admin)
+router.get('/admin/applications', getApplications);
 
 // POST /api/languages/admin/create - Create new language (admin)
 router.post('/admin/create', createLanguage);
 
-// PUT /api/languages/admin/:id - Update language (admin)
-router.put('/admin/:id', updateLanguage);
-
-// DELETE /api/languages/admin/:id - Delete language (admin)
-router.delete('/admin/:id', deleteLanguage);
-
+// Longer dynamic paths before shorter ones
 // POST /api/languages/admin/:id/levels - Create level for language (admin)
 router.post('/admin/:id/levels', createLevel);
+
+// PUT /api/languages/admin/applications/:id/status - Update application status and admin notes (admin)
+router.put('/admin/applications/:id/status', updateApplicationStatus);
 
 // PUT /api/languages/admin/levels/:id - Update level (admin)
 router.put('/admin/levels/:id', updateLevel);
@@ -83,10 +82,14 @@ router.put('/admin/levels/:id', updateLevel);
 // DELETE /api/languages/admin/levels/:id - Delete level (admin)
 router.delete('/admin/levels/:id', deleteLevel);
 
-// GET /api/languages/admin/applications - Get all applications (admin)
-router.get('/admin/applications', getApplications);
+// Single parameter dynamic routes LAST
+// GET /api/languages/admin/:id - Get single language by ID (admin)
+router.get('/admin/:id', getLanguageAdmin);
 
-// PUT /api/languages/admin/applications/:id/status - Update application status and admin notes (admin)
-router.put('/admin/applications/:id/status', updateApplicationStatus);
+// PUT /api/languages/admin/:id - Update language (admin)
+router.put('/admin/:id', updateLanguage);
+
+// DELETE /api/languages/admin/:id - Delete language (admin)
+router.delete('/admin/:id', deleteLanguage);
 
 module.exports = router;

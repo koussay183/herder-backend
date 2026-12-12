@@ -13,3 +13,4 @@ node_modules/
 
 # Ignore sensitive configuration files (example)
 config.ini
+config.bat
